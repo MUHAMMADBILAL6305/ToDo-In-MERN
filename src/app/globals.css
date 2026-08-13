@@ -1,0 +1,306 @@
+/* ============================================================
+   Premium Neon To-Do App — Global Styles
+   ============================================================ */
+
+@import "tailwindcss";
+
+/* ---------- CSS Custom Properties (overridable by admin) ---------- */
+:root {
+  --neon-blue: #00d4ff;
+  --neon-purple: #a855f7;
+  --neon-pink: #ec4899;
+  --neon-cyan: #06b6d4;
+  --neon-green: #10b981;
+  --neon-orange: #f59e0b;
+  --bg-dark: #0a0a1a;
+  --bg-dark-secondary: #0f0f2a;
+  --bg-card: rgba(15, 15, 35, 0.7);
+  --bg-card-solid: #0f0f23;
+  --border-glow: rgba(0, 212, 255, 0.15);
+  --primary: var(--neon-blue);
+  --glow-intensity: 0.3;
+}
+
+/* ---------- Base Resets ---------- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 212, 255, 0.3) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(0, 212, 255, 0.3);
+  border-radius: 3px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 212, 255, 0.5);
+}
+
+html {
+  background: var(--bg-dark);
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg-dark);
+  color: #e2e8f0;
+  font-family: "Poppins", sans-serif;
+  overflow-x: hidden;
+}
+
+/* ---------- Glassmorphism ---------- */
+.glass {
+  background: rgba(15, 15, 35, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-light {
+  background: rgba(15, 15, 35, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-strong {
+  background: rgba(15, 15, 35, 0.8);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ---------- Neon Glow Effects ---------- */
+.neon-glow {
+  box-shadow:
+    0 0 5px rgba(0, 212, 255, calc(var(--glow-intensity) * 0.5)),
+    0 0 20px rgba(0, 212, 255, calc(var(--glow-intensity) * 0.3)),
+    0 0 40px rgba(0, 212, 255, calc(var(--glow-intensity) * 0.1));
+}
+
+.neon-glow-purple {
+  box-shadow:
+    0 0 5px rgba(168, 85, 247, calc(var(--glow-intensity) * 0.5)),
+    0 0 20px rgba(168, 85, 247, calc(var(--glow-intensity) * 0.3)),
+    0 0 40px rgba(168, 85, 247, calc(var(--glow-intensity) * 0.1));
+}
+
+.neon-glow-pink {
+  box-shadow:
+    0 0 5px rgba(236, 72, 153, calc(var(--glow-intensity) * 0.5)),
+    0 0 20px rgba(236, 72, 153, calc(var(--glow-intensity) * 0.3)),
+    0 0 40px rgba(236, 72, 153, calc(var(--glow-intensity) * 0.1));
+}
+
+.neon-glow-green {
+  box-shadow:
+    0 0 5px rgba(16, 185, 129, calc(var(--glow-intensity) * 0.5)),
+    0 0 20px rgba(16, 185, 129, calc(var(--glow-intensity) * 0.3)),
+    0 0 40px rgba(16, 185, 129, calc(var(--glow-intensity) * 0.1));
+}
+
+.neon-text {
+  text-shadow:
+    0 0 7px rgba(0, 212, 255, 0.6),
+    0 0 20px rgba(0, 212, 255, 0.4),
+    0 0 40px rgba(0, 212, 255, 0.2);
+}
+
+.neon-text-purple {
+  text-shadow:
+    0 0 7px rgba(168, 85, 247, 0.6),
+    0 0 20px rgba(168, 85, 247, 0.4),
+    0 0 40px rgba(168, 85, 247, 0.2);
+}
+
+/* ---------- Neon Border ---------- */
+.neon-border {
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.neon-border:hover {
+  border-color: rgba(0, 212, 255, 0.4);
+  box-shadow:
+    0 0 10px rgba(0, 212, 255, 0.15),
+    0 0 30px rgba(0, 212, 255, 0.05);
+}
+
+/* ---------- Animated Background Gradient ---------- */
+.bg-animated-gradient {
+  background: linear-gradient(
+    135deg,
+    #0a0a1a 0%,
+    #0d0d2b 25%,
+    #0a0a1a 50%,
+    #120a2a 75%,
+    #0a0a1a 100%
+  );
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ---------- Floating Orb Animation ---------- */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.4;
+  animation: orbFloat 20s ease-in-out infinite;
+}
+
+@keyframes orbFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(30px, -30px) scale(1.1); }
+  50% { transform: translate(-20px, 20px) scale(0.9); }
+  75% { transform: translate(20px, 10px) scale(1.05); }
+}
+
+/* ---------- Pulse Animation ---------- */
+.pulse-neon {
+  animation: pulseNeon 2s ease-in-out infinite;
+}
+
+@keyframes pulseNeon {
+  0%, 100% {
+    box-shadow:
+      0 0 5px rgba(0, 212, 255, 0.4),
+      0 0 15px rgba(0, 212, 255, 0.2);
+  }
+  50% {
+    box-shadow:
+      0 0 10px rgba(0, 212, 255, 0.6),
+      0 0 30px rgba(0, 212, 255, 0.3),
+      0 0 50px rgba(0, 212, 255, 0.1);
+  }
+}
+
+/* ---------- Input Focus Glow ---------- */
+.input-neon {
+  background: rgba(15, 15, 35, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #e2e8f0;
+  transition: all 0.3s ease;
+}
+
+.input-neon:focus {
+  outline: none;
+  border-color: var(--neon-blue);
+  box-shadow:
+    0 0 0 2px rgba(0, 212, 255, 0.1),
+    0 0 15px rgba(0, 212, 255, 0.15);
+}
+
+.input-neon::placeholder {
+  color: rgba(148, 163, 184, 0.5);
+}
+
+/* ---------- Button Base ---------- */
+.btn-neon {
+  background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+  color: white;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-neon:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 0 20px rgba(0, 212, 255, 0.4),
+    0 0 40px rgba(168, 85, 247, 0.2);
+}
+
+.btn-neon:active {
+  transform: translateY(0);
+}
+
+.btn-neon::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.15),
+    transparent
+  );
+  transition: left 0.5s ease;
+}
+
+.btn-neon:hover::before {
+  left: 100%;
+}
+
+/* ---------- Selection ---------- */
+::selection {
+  background: rgba(0, 212, 255, 0.3);
+  color: white;
+}
+
+/* ---------- Heading font family override ---------- */
+h1, h2, h3, h4, h5, h6,
+.font-heading {
+  font-family: "Montserrat", sans-serif;
+}
+
+/* ---------- Skeleton Loading ---------- */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(30, 30, 60, 0.5) 25%,
+    rgba(50, 50, 80, 0.5) 50%,
+    rgba(30, 30, 60, 0.5) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.5s ease-in-out infinite;
+  border-radius: 8px;
+}
+
+@keyframes skeletonShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ---------- Priority dot indicator ---------- */
+.priority-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.priority-dot.high {
+  background: #f43f5e;
+  box-shadow: 0 0 8px rgba(244, 63, 94, 0.5);
+}
+
+.priority-dot.medium {
+  background: #f59e0b;
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.5);
+}
+
+.priority-dot.low {
+  background: #10b981;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
+}
